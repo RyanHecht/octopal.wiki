@@ -9,7 +9,7 @@ Skills are loaded from three directories, in order:
 | Tier | Location | Purpose |
 |------|----------|---------|
 | **Bundled** | `skills/` (in the Octopal repo) | Shipped with Octopal |
-| **Vault** | `<vault>/.octopal/skills/` | Synced via git, editable in Obsidian |
+| **Vault** | `<vault>/Meta/skills/` | Synced via git, editable in Obsidian |
 | **Local** | `~/.octopal/skills/` | User-installed, machine-specific |
 
 All three directories are passed to the Copilot SDK's `skillDirectories` config, which handles loading and injection.
@@ -97,7 +97,7 @@ Creates `~/.octopal/skills/my-custom-skill/SKILL.md` with a template you can edi
 To create a skill that syncs with your vault (shared across machines):
 
 ```bash
-mkdir -p <vault>/.octopal/skills/my-skill
+mkdir -p <vault>/Meta/skills/my-skill
 # Create SKILL.md with the format above
 # Commit and push — it'll be available on all machines
 ```

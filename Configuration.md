@@ -92,17 +92,17 @@ Environment variables override config file values:
 | `~/.octopal/config.toml` | Main configuration file |
 | `~/.octopal/vault/` | Cloned vault directory |
 | `~/.octopal/skills/` | User-installed skills |
-| `<vault>/.octopal/conventions.md` | User-defined agent behavior overrides |
-| `<vault>/.octopal/identity.md` | User self-description (injected into agent context) |
-| `<vault>/.octopal/schedules/*.toml` | Scheduled task definitions |
-| `<vault>/.octopal/schedules/history.md` | Schedule execution log |
-| `<vault>/.octopal/skills/` | Vault-synced skills |
+| `<vault>/Meta/conventions.md` | User-defined agent behavior overrides |
+| `<vault>/Meta/identity.md` | User self-description (injected into agent context) |
+| `<vault>/Meta/schedules/*.toml` | Scheduled task definitions |
+| `<vault>/Meta/schedules/history.md` | Schedule execution log |
+| `<vault>/Meta/skills/` | Vault-synced skills |
 
 ## Vault-Level Configuration
 
 Two special files inside the vault customize agent behavior:
 
-### `.octopal/identity.md`
+### `Meta/identity.md`
 
 Describe yourself so the agent knows who you are:
 
@@ -111,7 +111,7 @@ I'm a software engineer working at Acme Corp. I use he/him pronouns.
 My main projects are the internal dashboard and the public API.
 ```
 
-### `.octopal/conventions.md`
+### `Meta/conventions.md`
 
 Override default agent behaviors:
 

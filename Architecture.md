@@ -124,7 +124,7 @@ The daemon owns one `OctopalAgent` with one `CopilotClient`. Multiple sessions (
 
 Skills are loaded from three directories (in order):
 1. `skills/` (bundled with Octopal)
-2. `<vault>/.octopal/skills/` (synced via git)
+2. `<vault>/Meta/skills/` (synced via git)
 3. `~/.octopal/skills/` (local user installs)
 
 ### ESM Modules

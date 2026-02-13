@@ -5,9 +5,9 @@ The scheduler runs recurring and one-off tasks automatically when the daemon is 
 ## Overview
 
 The scheduler is part of the daemon (`octopal serve`). It:
-- Loads task definitions from `<vault>/.octopal/schedules/*.toml`
+- Loads task definitions from `<vault>/Meta/schedules/*.toml`
 - Ticks every 60 seconds (configurable) to check for due tasks
-- Sends the task's prompt to the agent and logs execution to `<vault>/.octopal/schedules/history.md`
+- Sends the task's prompt to the agent and logs execution to `<vault>/Meta/schedules/history.md`
 - Supports cron expressions and interval sugar syntax
 
 ## Configuration
@@ -22,12 +22,12 @@ tickIntervalSeconds = 60
 
 ## Schedule File Format
 
-Each scheduled task is a TOML file in `<vault>/.octopal/schedules/`:
+Each scheduled task is a TOML file in `<vault>/Meta/schedules/`:
 
 ### Recurring Task
 
 ```toml
-# .octopal/schedules/daily-digest.toml
+# Meta/schedules/daily-digest.toml
 name = "Daily Digest"
 prompt = "Review my tasks and create a daily digest note with what's due today and this week."
 schedule = "0 9 * * MON-FRI"
@@ -36,7 +36,7 @@ schedule = "0 9 * * MON-FRI"
 ### One-Off Task
 
 ```toml
-# .octopal/schedules/quarterly-review.toml
+# Meta/schedules/quarterly-review.toml
 name = "Q1 Review"
 prompt = "Create a quarterly review note summarizing all completed projects from Q1."
 once = "2026-04-01T09:00:00"
@@ -120,7 +120,7 @@ The agent will call `schedule_task` and create the TOML file in the vault.
 
 ### Creating Manually
 
-Create a `.toml` file directly in `<vault>/.octopal/schedules/`:
+Create a `.toml` file directly in `<vault>/Meta/schedules/`:
 
 ```toml
 name = "Weekly Review"
@@ -132,7 +132,7 @@ The scheduler reloads when new files are added.
 
 ## Execution History
 
-Task execution is logged to `<vault>/.octopal/schedules/history.md`:
+Task execution is logged to `<vault>/Meta/schedules/history.md`:
 
 ```markdown
 ## 2024-02-13

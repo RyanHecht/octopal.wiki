@@ -12,7 +12,7 @@ vault/
 ├── Archives/       # Completed or inactive items
 ├── Inbox/          # Raw notes before filing
 ├── Templates/      # Note templates for Obsidian
-└── .octopal/       # Octopal configuration and metadata
+└── Meta/           # Octopal configuration and metadata
     ├── conventions.md
     ├── identity.md
     ├── schedules/

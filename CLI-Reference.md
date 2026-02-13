@@ -69,7 +69,7 @@ octopal skills list
 
 Output shows skills from all three tiers:
 - **Bundled** — shipped with Octopal (e.g., `para`, `github`)
-- **Vault** — in your vault's `.octopal/skills/` directory
+- **Vault** — in your vault's `Meta/skills/` directory
 - **Local** — in `~/.octopal/skills/`
 
 ### `octopal skills create <name>`
