@@ -231,6 +231,90 @@ launchctl load ~/Library/LaunchAgents/com.octopal.connector.plist
 | Network changes (WiFi) | TCP connection drops, connector reconnects |
 | Token expires/invalid | Connector logs auth error and exits (launchd restarts it) |
 
+### Running as a Linux systemd User Service
+
+To keep the connector running automatically on a Linux desktop (surviving reboots, sleep/wake, etc.), install it as a systemd user service.
+
+#### 1. Install the connector
+
+```bash
+npm install -g @octopal/connector
+```
+
+#### 2. Create the systemd unit file
+
+```bash
+mkdir -p ~/.config/systemd/user
+
+cat > ~/.config/systemd/user/octopal-connector.service << 'EOF'
+[Unit]
+Description=Octopal Remote Connector
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/bin/node /usr/lib/node_modules/@octopal/connector/dist/cli.js
+Restart=on-failure
+RestartSec=10
+
+Environment=OCTOPAL_DAEMON_URL=ws://YOUR_DAEMON_HOST:3847/ws
+Environment=OCTOPAL_TOKEN=YOUR_CONNECTOR_TOKEN
+Environment=OCTOPAL_CONNECTOR_NAME=linux-desktop
+
+[Install]
+WantedBy=default.target
+EOF
+```
+
+> **Note:** Adjust the `node` and `cli.js` paths to match your installation. Use `which node` and `npm root -g` to find them. If using `fnm` or `nvm`, use the full resolved path (e.g., `~/.local/share/fnm/node-versions/v24.0.0/installation/bin/node`).
+
+#### 3. Enable and start
+
+```bash
+# Reload units after creating the file
+systemctl --user daemon-reload
+
+# Enable (start on login) and start now
+systemctl --user enable --now octopal-connector
+```
+
+#### 4. Manage the service
+
+```bash
+# Check status
+systemctl --user status octopal-connector
+
+# View logs (live)
+journalctl --user -u octopal-connector -f
+
+# Stop
+systemctl --user stop octopal-connector
+
+# Restart
+systemctl --user restart octopal-connector
+
+# Disable (don't start on login)
+systemctl --user disable octopal-connector
+```
+
+#### 5. Survive reboots without being logged in (optional)
+
+By default, systemd user services only run while you have an active login session. To keep the connector running even when you're not logged in (e.g., headless server):
+
+```bash
+sudo loginctl enable-linger $USER
+```
+
+#### What happens when…
+
+| Scenario | Behavior |
+|----------|----------|
+| Machine sleeps/wakes | Connector reconnects automatically with backoff |
+| Daemon restarts | Connector detects disconnect, reconnects |
+| Daemon is offline at boot | Connector retries indefinitely until daemon is reachable |
+| Network changes (WiFi) | TCP connection drops, connector reconnects |
+| Token expires/invalid | Connector logs auth error and exits (systemd restarts it) |
+
 ## Building a Custom Connector
 
 ### In-Process Connector
