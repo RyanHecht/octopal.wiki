@@ -58,11 +58,16 @@ z.object({
 });
 ```
 
-### TypeScript Patterns
+### TypeScript Setup
 
-- Use `interface` for object shapes, `type` for unions
-- Prefer `async`/`await` over raw Promises
-- Use private constructor shorthand: `constructor(private config: Config) {}`
+New to TypeScript? Start with the [TypeScript Handbook](https://www.typescriptlang.org/docs/handbook/) and [Project References](https://www.typescriptlang.org/docs/handbook/project-references.html).
+
+Octopal-specific details:
+
+- **Project references** — `tsconfig.json` at the root references all packages. Each package extends `tsconfig.base.json` and declares dependencies (e.g., `cli` references `core`). `tsc --build` resolves the build order automatically.
+- **ESM imports** — Import paths must end in `.js` even for `.ts` source files (see above).
+- **Zod v4** — All tool parameter schemas use [Zod v4](https://zod.dev/) for runtime validation and type inference (see above).
+- **Conventions** — Use `interface` for object shapes, `type` for unions. Prefer `async`/`await` over raw Promises. Use private constructor shorthand: `constructor(private config: Config) {}`.
 
 ## Adding a New Agent Tool
 
