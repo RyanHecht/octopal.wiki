@@ -23,11 +23,13 @@ The shared library containing all domain logic. Every other package depends on i
 
 | Module | Class/Function | Purpose |
 |--------|---------------|---------|
-| `agent.ts` | `OctopalAgent` | Manages Copilot SDK client, sessions, tools, and skill loading |
+| `agent.ts` | `OctopalAgent` | Manages Copilot SDK client, sessions, tools, hooks, and skill loading |
 | `vault.ts` | `VaultManager` | Git operations (clone, pull, push) and file I/O with a write lock |
 | `para.ts` | `ParaManager` | PARA directory structure management |
 | `tasks.ts` | `TaskManager` | Obsidian Tasks emoji format parser and formatter |
-| `tools.ts` | `buildVaultTools()` | Defines all 18 agent tools via SDK's `defineTool()` |
+| `tools.ts` | `buildVaultTools()` | Defines all agent tools via SDK's `defineTool()` |
+| `hooks.ts` | `buildSessionHooks()` | SDK lifecycle hooks for knowledge retrieval and ingestion |
+| `qmd.ts` | `QmdSearch` | Wraps [QMD](https://github.com/tobi/qmd) CLI for BM25/vector/hybrid search |
 | `prompts.ts` | `SYSTEM_PROMPT` | Core agent identity prompt |
 | `config.ts` | `loadConfig()` | TOML config loading with env var overrides |
 | `auth.ts` | `hashPassword()`, `mintToken()` | scrypt password hashing, HS256 JWT |
@@ -35,7 +37,7 @@ The shared library containing all domain logic. Every other package depends on i
 | `knowledge.ts` | `buildKnowledgeIndex()` | Scans `Resources/Knowledge/` for deterministic matching |
 | `scheduler.ts` | `Scheduler` | Loads TOML schedules, cron ticking, task execution |
 | `schedule-types.ts` | `toCron()` | Cron parser (5-field, no external deps) |
-| `session-logger.ts` | `SessionLogger` | Event tracing for debugging |
+| `session-logger.ts` | `SessionLogger` | Session transcripts with 🧠 knowledge audit tagging |
 | `connector.ts` | `OctopalConnector` | Interface for channel integrations |
 
 ### @octopal/cli

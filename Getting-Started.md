@@ -3,6 +3,7 @@
 ## Prerequisites
 
 - **Node.js 24+** — Install via [fnm](https://github.com/Schniz/fnm): `fnm install 24`
+- **Bun** — [Install](https://bun.sh) — required for the QMD search engine
 - **GitHub CLI (`gh`)** — [Install](https://cli.github.com/), then `gh auth login`
 - **GitHub Copilot** access — Authenticated via the `gh` CLI
 

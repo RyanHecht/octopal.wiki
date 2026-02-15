@@ -53,11 +53,13 @@ Files use kebab-case slugs derived from the entity name:
 
 ## Automatic Recognition
 
-The `aliases` field is the key to automatic recognition. When you mention "my shrink" in a brain dump and `Dr. Chen` has `aliases: [psychiatrist, my psychiatrist, my shrink]`, the preprocessor will:
+The `aliases` field is the key to automatic recognition. When you mention "my shrink" in a brain dump and `Dr. Chen` has `aliases: [psychiatrist, my psychiatrist, my shrink]`, the system will automatically match it and provide the knowledge entry as context.
 
-1. Match "my shrink" to `Dr. Chen`
-2. Provide this context to the agent
-3. The agent creates a wikilink: `[[Knowledge/People/Dr. Chen|my shrink]]`
+Recognition happens in two places:
+- **On user prompts** — the `onUserPromptSubmitted` hook runs the preprocessor automatically
+- **On tool results** — the `onPostToolUse` hook detects entities in external data
+
+See [[Memory System]] for the full ingestion/retrieval pipeline details.
 
 ## Preprocessor
 
@@ -112,8 +114,8 @@ Users can review triage items and mark them with:
 
 | Tool | Purpose |
 |------|---------|
-| `analyze_input` | Run the preprocessor on raw text |
-| `lookup_knowledge` | Search the knowledge base |
+| `search_vault` | Search the vault (supports scopes: all, knowledge, notes, sessions, deep) |
+| `analyze_input` | Manually run the preprocessor on raw text (automatic for prompts) |
 | `save_knowledge` | Create or update a knowledge entry |
 | `add_triage_item` | Queue an uncertain association for review |
 

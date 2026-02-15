@@ -10,6 +10,7 @@
 - [[CLI Reference]]
 - [[PARA Method]]
 - [[Knowledge Base]]
+- [[Memory System]]
 - [[Scheduler]]
 
 **Architecture**
