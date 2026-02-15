@@ -74,16 +74,19 @@ The remote connector (`@octopal/connector`) lets you connect external machines t
 ### Quick Start
 
 ```bash
-# On the daemon host — generate a connector token
+# On the daemon host — generate a connector token (must include "connector" scope)
 curl -s -X POST http://localhost:3847/auth/token \
   -H 'Content-Type: application/json' \
-  -d '{"password": "your-admin-password"}' | jq -r .token
+  -d '{"password": "your-admin-password", "scopes": ["chat", "read", "connector"]}' \
+  | jq -r .token
 
 # On the remote machine — run the connector
 npx octopal-connector \
   --daemon-url ws://daemon-host:3847/ws \
   --token "<token>"
 ```
+
+> **Note:** The token **must** include the `connector` scope. Tokens created without specifying scopes default to `["chat", "read"]` and will be rejected with "Missing connector scope" when the connector tries to register.
 
 Or using environment variables:
 
