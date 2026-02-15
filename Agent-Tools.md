@@ -54,11 +54,14 @@ Append content to the end of an existing note. Creates the note if it doesn't ex
 
 ### `search_vault`
 
-Full-text search across all markdown files in the vault. Returns up to 20 matches.
+Search the vault using keyword or semantic search. Uses [QMD](https://github.com/tobi/qmd) when available (BM25/vector/hybrid), otherwise falls back to case-insensitive substring matching.
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
-| `query` | string | ✅ | Search query (case-insensitive) |
+| `query` | string | ✅ | Search query — keywords or natural language |
+| `scope` | enum | | `all` (default), `knowledge`, `notes`, `sessions`, or `deep` (hybrid with LLM re-ranking) |
+
+> **Note:** The `scope` parameter and semantic/deep search require QMD. Without it, all scopes use basic substring matching.
 
 ### `list_category`
 

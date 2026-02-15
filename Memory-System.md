@@ -165,7 +165,14 @@ After every `commit_changes` call, QMD's `embed` command runs in the background 
 
 ### Setup
 
-QMD is installed automatically during `octopal setup` via `bun install -g @tobi/qmd`. Requires [Bun](https://bun.sh) runtime.
+QMD is installed automatically during `octopal setup` if available. To install manually:
+
+```bash
+# Requires Bun (https://bun.sh)
+bun install -g https://github.com/tobi/qmd
+```
+
+Without QMD, vault search falls back to basic case-insensitive substring matching and the automatic context retrieval hook is disabled. The agent still works — it just won't proactively surface related notes or support semantic/fuzzy queries.
 
 ## Audit Trail
 
