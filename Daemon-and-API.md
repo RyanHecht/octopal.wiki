@@ -204,6 +204,17 @@ Heartbeat.
 { "type": "ping" }
 ```
 
+#### `vault.files_changed`
+
+Notify the daemon that vault files were edited (e.g., by the user in code-server). The daemon will commit and push the changes.
+
+```json
+{
+  "type": "vault.files_changed",
+  "paths": ["Projects/website/index.md", "Areas/health/log.md"]
+}
+```
+
 ### Daemon → Client Messages
 
 #### `chat.delta`
@@ -297,6 +308,28 @@ Heartbeat response.
 { "type": "pong" }
 ```
 
+#### `vault.committed`
+
+Confirms that user-edited vault files have been committed and pushed.
+
+```json
+{
+  "type": "vault.committed",
+  "paths": ["Projects/website/index.md"]
+}
+```
+
+#### `vault.error`
+
+An error occurred while committing vault changes.
+
+```json
+{
+  "type": "vault.error",
+  "error": "Merge conflict in Projects/website/index.md"
+}
+```
+
 ## Session Management
 
 The daemon maintains persistent sessions via the `SessionStore`:
@@ -313,4 +346,5 @@ The daemon maintains persistent sessions via the `SessionStore`:
 | Auto-generated | CLI WebSocket connections |
 | `discord-dm-{userId}` | Discord DMs |
 | `discord-th-{threadId}` | Discord threads |
+| `vscode-{timestamp}` | VS Code extension (code-server) |
 | Custom | Provided by client in `chat.send` |

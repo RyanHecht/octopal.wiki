@@ -19,6 +19,7 @@
 - [[Skills System]]
 - [[Daemon and API]]
 - [[Connectors]]
+- [[Docker Deployment]]
 
 **Development**
 - [[Contributing]]

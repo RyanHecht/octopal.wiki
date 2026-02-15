@@ -13,6 +13,8 @@ octopal/
 │   ├── connector/            # @octopal/connector — remote connector runtime
 │   └── connector-discord/    # @octopal/connector-discord — Discord bot
 ├── skills/                   # Bundled skills (para, github, octopal)
+├── extensions/
+│   └── octopal-vscode/       # VS Code extension for Agent HQ chat
 ├── vault-template/           # Starter vault for new users
 └── vendor/                   # Vendored @github/copilot-sdk tarball
 ```
@@ -89,11 +91,32 @@ User → CLI (chat/ingest) → OctopalAgent → Copilot SDK → LLM
 ```
 CLI ──────────────┐
 Discord bot ──────┼── WebSocket ──→ Server ──→ OctopalAgent ──→ Copilot SDK
-Remote connector ─┘                   ↕              ↕
-                               SessionStore    VaultManager → Git repo
+Remote connector ─┤                   ↕              ↕
+VS Code extension ┘           SessionStore    VaultManager → Git repo
                                     ↕
                               ConnectorRegistry
 ```
+
+### Docker Deployment
+
+For production use, Octopal can be deployed with Docker Compose. This adds a web-based vault viewer (code-server) alongside the daemon.
+
+```
+docker compose up
+├── octopal (daemon container)
+│   ├── Fastify HTTP + WebSocket (port 3847)
+│   └── Volume: vault (shared), config
+├── code-server (vault viewer container)
+│   ├── VS Code in browser (port 8443)
+│   ├── Vault as workspace (shared volume)
+│   ├── Octopal VS Code extension (Agent HQ chat)
+│   └── --enable-proposed-api octopal.octopal-vscode
+└── traefik (optional reverse proxy)
+    ├── Auto-TLS via Let's Encrypt
+    └── Routes: vault.domain → code-server, api.domain → daemon
+```
+
+See [Docker Deployment](Docker-Deployment) for setup instructions.
 
 ### Ingestion Pipeline
 

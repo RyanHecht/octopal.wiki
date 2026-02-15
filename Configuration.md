@@ -47,6 +47,7 @@ tickIntervalSeconds = 60
 | Key | Type | Description |
 |-----|------|-------------|
 | `vaultRemoteUrl` | string | Git remote URL for the vault repository |
+| `vaultBaseUrl` | string | Base URL for the web vault viewer (e.g., `https://vault.example.com`). When set, note references become clickable links |
 
 ### `[server]`
 
@@ -84,6 +85,7 @@ Environment variables override config file values:
 | `OCTOPAL_DISCORD_BOT_TOKEN` | `discord.botToken` | Discord bot token |
 | `OCTOPAL_DISCORD_ALLOWED_USERS` | `discord.allowedUsers` | Comma-separated user IDs |
 | `OCTOPAL_DISCORD_CHANNELS` | `discord.channels` | Comma-separated channel IDs |
+| `OCTOPAL_VAULT_BASE_URL` | `vaultBaseUrl` | Web vault viewer URL |
 
 ## File Locations
 
