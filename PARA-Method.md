@@ -12,7 +12,7 @@ vault/
 ├── Archives/       # Completed or inactive items
 ├── Inbox/          # Raw notes before filing
 ├── Templates/      # Note templates for Obsidian
-└── Meta/           # Octopal configuration and metadata
+└── Meta/           # Octopal [configuration](Configuration) and metadata
     ├── conventions.md
     ├── identity.md
     ├── schedules/
@@ -62,7 +62,7 @@ Resources/
 
 ### Archives
 
-Completed or inactive items from any of the above categories. Use the `move_item` tool to archive a completed project.
+Completed or inactive items from any of the above categories. Use the [`move_item`](Agent-Tools) tool to archive a completed project.
 
 ### Inbox
 
@@ -70,9 +70,9 @@ Raw notes that haven't been filed yet. The agent will file them during ingestion
 
 ## Ingestion Workflow
 
-When you send text to `octopal ingest`, the agent follows this pipeline:
+When you send text to [`octopal ingest`](CLI-Reference), the agent follows this pipeline:
 
-1. **Analyze** — Calls `analyze_input` to run the preprocessor:
+1. **Analyze** — Calls [`analyze_input`](Agent-Tools) to run the preprocessor:
    - **Deterministic phase**: Scans the knowledge index for alias matches (people, terms, organizations)
    - **Semantic phase**: Uses a lightweight AI model (Haiku) to identify new entities and uncertain associations
 2. **Read vault** — Checks current vault structure to find relevant projects/areas

@@ -10,7 +10,7 @@ octopal — personal AI assistant with persistent knowledge vault
 
 ### `octopal init`
 
-Write a default `config.toml` to `~/.octopal/`.
+Create a default [`config.toml`](Configuration) to `~/.octopal/`.
 
 ```bash
 octopal init           # Create config (errors if exists)
@@ -67,7 +67,7 @@ List all available skills and their sources.
 octopal skills list
 ```
 
-Output shows skills from all three tiers:
+Output shows skills from all three tiers (see [Skills System](Skills-System)):
 - **Bundled** — shipped with Octopal (e.g., `para`, `github`)
 - **Vault** — in your vault's `Meta/skills/` directory
 - **Local** — in `~/.octopal/skills/`

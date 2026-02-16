@@ -19,7 +19,7 @@ All three directories are passed to the Copilot SDK's `skillDirectories` config,
 Octopal ships with these skills:
 
 ### `para`
-PARA vault-organization skill. Defines:
+[PARA](PARA-Method) vault-organization skill. Defines:
 - The PARA method categories and their purpose
 - The ingestion workflow (analyze → create notes → extract tasks → save knowledge → commit)
 - Knowledge link format (confirmed vs. uncertain)
@@ -62,7 +62,7 @@ Describe the situations where this skill applies.
 
 - Bullet points work well for clear instructions
 - Be specific about behaviors you want
-- Reference tool names when relevant (e.g., "use `write_note` to create...")
+- Reference [tool](Agent-Tools) names when relevant (e.g., "use `write_note` to create...")
 ```
 
 ### Frontmatter Fields
@@ -120,7 +120,7 @@ const session = await agent.createSession({
 2. **Reference tools** — Tell the agent which tools to use and when
 3. **Provide examples** — Show the exact format you expect
 4. **Keep it focused** — One skill per concern (don't mix unrelated instructions)
-5. **Test iteratively** — Use `octopal chat` to verify the skill works as expected
+5. **Test iteratively** — Use [`octopal chat`](CLI-Reference) to verify the skill works as expected
 
 ### Example: Custom Note Format
 

@@ -16,9 +16,9 @@ octopal serve --port 8080 --host 0.0.0.0
 ```
 
 The daemon:
-- Initializes a single `OctopalAgent` instance
-- Starts the scheduler for recurring tasks
-- Launches the Discord connector if configured
+- Initializes a single [`OctopalAgent`](Architecture) instance
+- Starts the [scheduler](Scheduler) for recurring tasks
+- Launches the [Discord connector](Connectors) if configured
 - Listens for HTTP and WebSocket connections
 
 ## Authentication

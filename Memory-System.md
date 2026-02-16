@@ -90,7 +90,7 @@ Every time you send a message, the hook automatically:
 
 ### Manual Search (`search_vault` tool)
 
-The agent can also explicitly search with `search_vault(query, scope?)`:
+The agent can also explicitly search with [`search_vault`](Agent-Tools)(query, scope?):
 
 | Scope | Searches | Use case |
 |-------|----------|----------|
@@ -229,5 +229,5 @@ This makes it easy to audit what the agent saved, searched, and flagged during a
 - **`hooks.ts`** — `PHASE1_TOOLS` and `PHASE2_TOOLS` sets control which tools trigger entity detection
 - **`preprocessor.ts`** — Semantic matching prompt and confidence thresholds
 - **`prompts.ts`** — System prompt guidance on when to save knowledge
-- **`skills/para/SKILL.md`** — Ingestion workflow instructions
+- **[`skills/para/SKILL.md`](Skills-System)** — Ingestion workflow instructions
 - **QMD collections** — Set up via `QmdSearch.setup()`, configured in `qmd.ts`

@@ -27,20 +27,20 @@ The shared library containing all domain logic. Every other package depends on i
 |--------|---------------|---------|
 | `agent.ts` | `OctopalAgent` | Manages Copilot SDK client, sessions, tools, hooks, and skill loading |
 | `vault.ts` | `VaultManager` | Git operations (clone, pull, push) and file I/O with a write lock |
-| `para.ts` | `ParaManager` | PARA directory structure management |
+| `para.ts` | `ParaManager` | [PARA](PARA-Method) directory structure management |
 | `tasks.ts` | `TaskManager` | Obsidian Tasks emoji format parser and formatter |
-| `tools.ts` | `buildVaultTools()` | Defines all agent tools via SDK's `defineTool()` |
-| `hooks.ts` | `buildSessionHooks()` | SDK lifecycle hooks for knowledge retrieval and ingestion |
+| `tools.ts` | `buildVaultTools()` | Defines all [agent tools](Agent-Tools) via SDK's `defineTool()` |
+| `hooks.ts` | `buildSessionHooks()` | SDK lifecycle hooks for [knowledge](Knowledge-Base) retrieval and ingestion |
 | `qmd.ts` | `QmdSearch` | Wraps [QMD](https://github.com/tobi/qmd) CLI for BM25/vector/hybrid search |
 | `prompts.ts` | `SYSTEM_PROMPT` | Core agent identity prompt |
-| `config.ts` | `loadConfig()` | TOML config loading with env var overrides |
+| `config.ts` | `loadConfig()` | [TOML config](Configuration) loading with env var overrides |
 | `auth.ts` | `hashPassword()`, `mintToken()` | scrypt password hashing, HS256 JWT |
 | `preprocessor.ts` | `runPreprocessor()` | 2-phase input analysis (deterministic + semantic) |
 | `knowledge.ts` | `buildKnowledgeIndex()` | Scans `Resources/Knowledge/` for deterministic matching |
-| `scheduler.ts` | `Scheduler` | Loads TOML schedules, cron ticking, task execution |
+| `scheduler.ts` | `Scheduler` | Loads TOML [schedules](Scheduler), cron ticking, task execution |
 | `schedule-types.ts` | `toCron()` | Cron parser (5-field, no external deps) |
 | `session-logger.ts` | `SessionLogger` | Session transcripts with 🧠 knowledge audit tagging |
-| `connector.ts` | `OctopalConnector` | Interface for channel integrations |
+| `connector.ts` | `OctopalConnector` | Interface for [channel integrations](Connectors) |
 
 ### @octopal/cli
 
@@ -48,7 +48,7 @@ The user-facing CLI. Routes commands to handlers and supports dual-mode operatio
 
 | Module | Purpose |
 |--------|---------|
-| `index.ts` | CLI entry point — parses args, routes to `chat`, `ingest`, `setup`, `serve`, `skills` |
+| `index.ts` | [CLI](CLI-Reference) entry point — parses args, routes to `chat`, `ingest`, `setup`, `serve`, `skills` |
 | `setup.ts` | Interactive onboarding wizard (uses SDK's `onUserInputRequest`) |
 | `skills.ts` | `skills list` and `skills create` commands |
 | `client.ts` | `DaemonClient` — WebSocket client for connecting to the daemon |
@@ -147,7 +147,7 @@ The daemon owns one `OctopalAgent` with one `CopilotClient`. Multiple sessions (
 
 ### Three-Tier Skill Resolution
 
-Skills are loaded from three directories (in order):
+[Skills](Skills-System) are loaded from three directories (in order):
 1. `skills/` (bundled with Octopal)
 2. `<vault>/Meta/skills/` (synced via git)
 3. `~/.octopal/skills/` (local user installs)

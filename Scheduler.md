@@ -4,7 +4,7 @@ The scheduler runs recurring and one-off tasks automatically when the daemon is 
 
 ## Overview
 
-The scheduler is part of the daemon (`octopal serve`). It:
+The scheduler is part of the [daemon](Daemon-and-API) (`octopal serve`). It:
 - Loads task definitions from `<vault>/Meta/schedules/*.toml`
 - Ticks every 60 seconds (configurable) to check for due tasks
 - Sends the task's prompt to the agent and logs execution to `<vault>/Meta/schedules/history.md`
@@ -12,7 +12,7 @@ The scheduler is part of the daemon (`octopal serve`). It:
 
 ## Configuration
 
-Enable/disable in `config.toml`:
+Enable/disable in [`config.toml`](Configuration):
 
 ```toml
 [scheduler]
@@ -97,7 +97,7 @@ The daemon registers builtin tasks that cannot be cancelled:
 
 ## Agent Tools
 
-Manage schedules through the agent:
+See [Agent Tools](Agent-Tools) for full parameter details. Manage schedules through the agent:
 
 ```
 > Schedule a daily standup summary every weekday at 9 AM

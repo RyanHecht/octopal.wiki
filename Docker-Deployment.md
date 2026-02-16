@@ -21,7 +21,7 @@ docker compose logs -f
 
 Once running:
 - **Vault viewer:** http://localhost:8443 (code-server with your vault)
-- **Daemon API:** http://localhost:3847 (REST + WebSocket)
+- **Daemon API:** http://localhost:3847 ([REST + WebSocket](Daemon-and-API))
 
 ## Services
 
@@ -31,7 +31,7 @@ The central agent daemon. Builds from the project `Dockerfile`.
 
 - Exposes port 3847 (HTTP + WebSocket)
 - Manages the vault (git clone, commit, push)
-- Runs the scheduler and Discord connector
+- Runs the [scheduler](Scheduler) and [Discord connector](Connectors)
 
 ### `token-init` — Service Token Provisioner
 
@@ -48,7 +48,7 @@ VS Code running in the browser via [code-server](https://github.com/coder/code-s
 
 ## Configuration
 
-All configuration is via environment variables in `.env`:
+All configuration is via environment variables in `.env` (see [Configuration](Configuration) for the full reference):
 
 ```bash
 # Required

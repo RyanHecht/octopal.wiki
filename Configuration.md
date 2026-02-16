@@ -4,7 +4,7 @@ Octopal configuration lives at `~/.octopal/config.toml` (or `$OCTOPAL_HOME/confi
 
 ## Config File
 
-Create a default config with `octopal init`, or let `octopal setup` generate one during onboarding.
+Create a default config with [`octopal init`](CLI-Reference), or let [`octopal setup`](Getting-Started) generate one during onboarding.
 
 ```toml
 # Octopal configuration
@@ -59,12 +59,16 @@ tickIntervalSeconds = 60
 
 ### `[scheduler]`
 
+See [Scheduler](Scheduler) for full documentation on scheduled tasks.
+
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
 | `enabled` | boolean | `true` | Enable/disable the task scheduler |
 | `tickIntervalSeconds` | number | `60` | How often to check for due tasks |
 
 ### `[discord]`
+
+See [Connectors](Connectors) for Discord setup instructions.
 
 | Key | Type | Description |
 |-----|------|-------------|
@@ -98,7 +102,7 @@ Environment variables override config file values:
 | `<vault>/Meta/identity.md` | User self-description (injected into agent context) |
 | `<vault>/Meta/schedules/*.toml` | Scheduled task definitions |
 | `<vault>/Meta/schedules/history.md` | Schedule execution log |
-| `<vault>/Meta/skills/` | Vault-synced skills |
+| `<vault>/Meta/skills/` | Vault-synced [skills](Skills-System) |
 
 ## Vault-Level Configuration
 

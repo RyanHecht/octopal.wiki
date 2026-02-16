@@ -90,7 +90,7 @@ defineTool("my_tool", {
 ```
 
 3. Rebuild: `npm run build`
-4. Document the tool in the wiki's [[Agent Tools]] page
+4. Document the tool in the wiki's [Agent Tools](Agent-Tools) page
 
 ### Tool Guidelines
 
@@ -101,7 +101,7 @@ defineTool("my_tool", {
 
 ## Adding a New Skill
 
-See [[Skills System]] for the full guide. Quick version:
+See [Skills System](Skills-System) for the full guide. Quick version:
 
 ```bash
 # Create the skill directory
@@ -135,7 +135,7 @@ EOF
 2. Create a connector process that connects via WebSocket
 3. Register capabilities and handle requests
 
-See [[Connectors]] for details.
+See [Connectors](Connectors) for details.
 
 ## Testing
 
@@ -159,7 +159,7 @@ Key design decisions and their rationale:
 | Single agent instance | Simplifies session management; SDK handles concurrency |
 | Write lock on vault | Prevents concurrent git conflicts without external queue |
 | Three-tier skills | Bundled defaults + vault-synced + local flexibility |
-| TOML config | Human-readable, supports comments (unlike JSON) |
+| TOML config | Human-readable, supports comments (unlike JSON). See [Configuration](Configuration) |
 | Vendored SDK | Ensures reproducible builds; SDK isn't on npm |
 | scrypt + HS256 JWT | Zero external auth dependencies |
 | Zod v4 | Runtime validation with TypeScript type inference |

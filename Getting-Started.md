@@ -5,7 +5,7 @@
 - **Node.js 24+** — Install via [fnm](https://github.com/Schniz/fnm): `fnm install 24`
 - **GitHub CLI (`gh`)** — [Install](https://cli.github.com/), then `gh auth login`
 - **GitHub Copilot** access — Authenticated via the `gh` CLI
-- **QMD** _(optional)_ — Semantic vault search. Install [Bun](https://bun.sh), then: `bun install -g https://github.com/tobi/qmd`
+- **QMD** _(optional)_ — Semantic vault search. Install [Bun](https://bun.sh), then: `bun install -g https://github.com/tobi/qmd`. See [Memory System](Memory-System) for details.
 
 ## Installation
 
@@ -57,7 +57,7 @@ node packages/cli/dist/index.js ingest "Met with Alice about the website redesig
 ```
 
 The agent will:
-1. Analyze your input against the existing knowledge base
+1. Analyze your input against the existing [knowledge base](Knowledge-Base)
 2. Create or update notes in the appropriate PARA category
 3. Extract action items and create Obsidian Tasks
 4. Save new people/organizations/terms as knowledge entries

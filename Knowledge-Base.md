@@ -55,7 +55,7 @@ Files use kebab-case slugs derived from the entity name:
 
 The `aliases` field is the key to automatic recognition. When you mention "my shrink" in a brain dump and `Dr. Chen` has `aliases: [psychiatrist, my psychiatrist, my shrink]`, the system will automatically match it and provide the knowledge entry as context.
 
-Recognition happens in two places:
+Recognition happens in two places (see [Memory System](Memory-System) for pipeline details):
 - **On user prompts** — the `onUserPromptSubmitted` hook runs the preprocessor automatically
 - **On tool results** — the `onPostToolUse` hook detects entities in external data
 
@@ -111,6 +111,8 @@ Users can review triage items and mark them with:
 - ❌ to reject
 
 ## Agent Tools for Knowledge
+
+See [Agent Tools](Agent-Tools) for full parameter details.
 
 | Tool | Purpose |
 |------|---------|

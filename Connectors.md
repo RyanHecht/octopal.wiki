@@ -25,7 +25,7 @@ The Discord connector (`@octopal/connector-discord`) turns Octopal into a Discor
 1. Create a Discord bot at [discord.com/developers](https://discord.com/developers/applications)
 2. Enable the **Message Content** intent
 3. Invite the bot to your server with appropriate permissions
-4. Configure in `config.toml`:
+4. Configure in [`config.toml`](Configuration):
 
 ```toml
 [discord]
@@ -128,7 +128,7 @@ await connector.connect();
 
 ### Agent Interaction
 
-Once connected, the agent can:
+Once connected, the agent can use the [`remote_execute` tool](Agent-Tools):
 
 ```
 > List my connected devices
