@@ -4,9 +4,10 @@ Octopal's AI agent has 18 tools available, defined in `packages/core/src/tools.t
 
 ## Vault Operations
 
-### `analyze_input`
+<details>
+<summary><code>analyze_input</code> — Analyze raw input text against the knowledge base</summary>
 
-Analyze raw input text against the knowledge base. Runs deterministic and semantic matching to find relevant knowledge entries, identify uncertain associations, and discover new entities.
+Runs deterministic and semantic matching to find relevant knowledge entries, identify uncertain associations, and discover new entities.
 
 **Call this BEFORE processing raw notes, brain dumps, or transcripts.**
 
@@ -20,41 +21,54 @@ The preprocessor runs in two phases:
 
 Returns matched knowledge context, uncertain associations (for triage), and new entities to save.
 
-### `read_vault_structure`
+</details>
 
-List the PARA vault categories and their contents (projects, areas, resources, archives, inbox).
+<details>
+<summary><code>read_vault_structure</code> — List the PARA vault categories and their contents</summary>
+
+Lists projects, areas, resources, archives, and inbox.
 
 _No parameters._
 
-### `read_note`
+</details>
 
-Read the contents of a note in the vault by its relative path.
+<details>
+<summary><code>read_note</code> — Read the contents of a note by its relative path</summary>
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
 | `path` | string | ✅ | Relative path, e.g. `Projects/my-project/index.md` |
 
-### `write_note`
+</details>
 
-Create or overwrite a markdown note in the vault. Use for new notes or full rewrites.
+<details>
+<summary><code>write_note</code> — Create or overwrite a markdown note in the vault</summary>
+
+Use for new notes or full rewrites.
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
 | `path` | string | ✅ | Relative path for the note |
 | `content` | string | ✅ | Full markdown content |
 
-### `append_to_note`
+</details>
 
-Append content to the end of an existing note. Creates the note if it doesn't exist.
+<details>
+<summary><code>append_to_note</code> — Append content to the end of an existing note</summary>
+
+Creates the note if it doesn't exist.
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
 | `path` | string | ✅ | Relative path to the note |
 | `content` | string | ✅ | Content to append |
 
-### `search_vault`
+</details>
 
-Search the vault using keyword or semantic search. Uses [QMD](https://github.com/tobi/qmd) when available (BM25/vector/hybrid), otherwise falls back to case-insensitive substring matching.
+<details>
+<summary><code>search_vault</code> — Search the vault using keyword or semantic search</summary>
+
+Uses [QMD](https://github.com/tobi/qmd) when available (BM25/vector/hybrid), otherwise falls back to case-insensitive substring matching.
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
@@ -63,17 +77,21 @@ Search the vault using keyword or semantic search. Uses [QMD](https://github.com
 
 > **Note:** The `scope` parameter and semantic/deep search require QMD. Without it, all scopes use basic substring matching.
 
-### `list_category`
+</details>
 
-List items in a PARA category.
+<details>
+<summary><code>list_category</code> — List items in a PARA category</summary>
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
 | `category` | enum | ✅ | One of: `Projects`, `Areas`, `Resources`, `Archives`, `Inbox` |
 
-### `move_item`
+</details>
 
-Move a note or folder from one PARA category to another (e.g., archive a completed project).
+<details>
+<summary><code>move_item</code> — Move a note or folder between PARA categories</summary>
+
+For example, archive a completed project.
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
@@ -81,11 +99,14 @@ Move a note or folder from one PARA category to another (e.g., archive a complet
 | `to` | enum | ✅ | Destination category |
 | `itemName` | string | ✅ | Name of the item to move |
 
+</details>
+
 ## Task Management
 
-### `create_task`
+<details>
+<summary><code>create_task</code> — Create a task in Obsidian Tasks emoji format</summary>
 
-Create a task in Obsidian Tasks emoji format and append it to a note.
+Appends the task to the specified note.
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
@@ -95,19 +116,25 @@ Create a task in Obsidian Tasks emoji format and append it to a note.
 | `startDate` | string | — | Start date in `YYYY-MM-DD` format |
 | `priority` | enum | — | `highest`, `high`, `medium`, `normal`, `low`, `lowest` |
 
+</details>
+
 ## Knowledge Base
 
-### `lookup_knowledge`
+<details>
+<summary><code>lookup_knowledge</code> — Search the knowledge base for people, terms, or organizations</summary>
 
-Search the knowledge base (`Resources/Knowledge/`) for people, terms, or organizations. Use as a fallback if the preprocessor context is missing something.
+Searches `Resources/Knowledge/`. Use as a fallback if the preprocessor context is missing something.
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
 | `query` | string | ✅ | Search query (case-insensitive) |
 
-### `save_knowledge`
+</details>
 
-Create or update a knowledge entry in `Resources/Knowledge/`. Use when you discover a new person, organization, term, or other reusable fact.
+<details>
+<summary><code>save_knowledge</code> — Create or update a knowledge entry</summary>
+
+Saves to `Resources/Knowledge/`. Use when you discover a new person, organization, term, or other reusable fact.
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
@@ -116,9 +143,12 @@ Create or update a knowledge entry in `Resources/Knowledge/`. Use when you disco
 | `content` | string | ✅ | Markdown body (no frontmatter) |
 | `aliases` | string[] | — | Alternative names/terms for this entity |
 
-### `add_triage_item`
+</details>
 
-Add an uncertain association to the triage queue (`Inbox/Triage.md`) for user review.
+<details>
+<summary><code>add_triage_item</code> — Add an uncertain association to the triage queue</summary>
+
+Adds to `Inbox/Triage.md` for user review.
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
@@ -127,21 +157,25 @@ Add an uncertain association to the triage queue (`Inbox/Triage.md`) for user re
 | `suggestedMatch` | string | — | Path to the suggested knowledge entry |
 | `confidence` | string | — | Confidence level, e.g. "70%" |
 
+</details>
+
 ## Version Control
 
-### `commit_changes`
-
-Commit all pending changes in the vault to git and push to the remote.
+<details>
+<summary><code>commit_changes</code> — Commit all pending vault changes to git and push</summary>
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
 | `message` | string | ✅ | Git commit message |
 
+</details>
+
 ## Scheduler
 
-### `schedule_task`
+<details>
+<summary><code>schedule_task</code> — Create a recurring or one-off scheduled task</summary>
 
-Create a scheduled task that runs a prompt on a recurring schedule or at a specific one-off time.
+Runs a prompt on a recurring schedule or at a specific one-off time.
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
@@ -153,9 +187,10 @@ Create a scheduled task that runs a prompt on a recurring schedule or at a speci
 
 Exactly one of `schedule` or `once` must be provided.
 
-### `cancel_scheduled_task`
+</details>
 
-Cancel and remove a scheduled task by its ID.
+<details>
+<summary><code>cancel_scheduled_task</code> — Cancel and remove a scheduled task by its ID</summary>
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
@@ -163,23 +198,30 @@ Cancel and remove a scheduled task by its ID.
 
 Builtin tasks (like `vault-sync`) cannot be cancelled.
 
-### `list_scheduled_tasks`
+</details>
 
-List all active scheduled tasks (recurring, one-off, and builtins).
+<details>
+<summary><code>list_scheduled_tasks</code> — List all active scheduled tasks</summary>
+
+Lists recurring, one-off, and builtin tasks.
 
 _No parameters. Requires the daemon to be running._
+
+</details>
 
 ## Remote Execution
 
-### `list_connectors`
+<details>
+<summary><code>list_connectors</code> — List all connected remote devices/connectors</summary>
 
-List all connected remote devices/connectors and their capabilities.
+Shows connected devices and their capabilities.
 
 _No parameters. Requires the daemon to be running._
 
-### `remote_execute`
+</details>
 
-Execute a shell command on a remote connected machine.
+<details>
+<summary><code>remote_execute</code> — Execute a shell command on a remote connected machine</summary>
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
@@ -188,3 +230,5 @@ Execute a shell command on a remote connected machine.
 | `timeoutMs` | number | — | Timeout in milliseconds (default: 60000) |
 
 The target connector must have the `shell` capability.
+
+</details>
