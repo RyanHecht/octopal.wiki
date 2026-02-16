@@ -5,9 +5,9 @@ Octopal's AI agent has 18 tools available, defined in `packages/core/src/tools.t
 ## Vault Operations
 
 <details>
-<summary><code>analyze_input</code> — Analyze raw input text against the knowledge base</summary>
+<summary><code>analyze_input</code> — Analyze raw input text against the [knowledge base](Knowledge-Base)</summary>
 
-Runs deterministic and semantic matching to find relevant knowledge entries, identify uncertain associations, and discover new entities.
+Runs deterministic and semantic matching to find relevant knowledge entries, identify uncertain associations, and discover new entities. See [Memory System](Memory-System) for how this fits into the retrieval pipeline.
 
 **Call this BEFORE processing raw notes, brain dumps, or transcripts.**
 
@@ -24,7 +24,7 @@ Returns matched knowledge context, uncertain associations (for triage), and new 
 </details>
 
 <details>
-<summary><code>read_vault_structure</code> — List the PARA vault categories and their contents</summary>
+<summary><code>read_vault_structure</code> — List the [PARA](PARA-Method) vault categories and their contents</summary>
 
 Lists projects, areas, resources, archives, and inbox.
 
@@ -68,7 +68,7 @@ Creates the note if it doesn't exist.
 <details>
 <summary><code>search_vault</code> — Search the vault using keyword or semantic search</summary>
 
-Uses [QMD](https://github.com/tobi/qmd) when available (BM25/vector/hybrid), otherwise falls back to case-insensitive substring matching.
+Uses [QMD](https://github.com/tobi/qmd) when available (BM25/vector/hybrid), otherwise falls back to case-insensitive substring matching. See [Memory System](Memory-System) for details on search scopes and indexing.
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
@@ -80,7 +80,7 @@ Uses [QMD](https://github.com/tobi/qmd) when available (BM25/vector/hybrid), oth
 </details>
 
 <details>
-<summary><code>list_category</code> — List items in a PARA category</summary>
+<summary><code>list_category</code> — List items in a [PARA](PARA-Method) category</summary>
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
@@ -89,7 +89,7 @@ Uses [QMD](https://github.com/tobi/qmd) when available (BM25/vector/hybrid), oth
 </details>
 
 <details>
-<summary><code>move_item</code> — Move a note or folder between PARA categories</summary>
+<summary><code>move_item</code> — Move a note or folder between [PARA](PARA-Method) categories</summary>
 
 For example, archive a completed project.
 
@@ -104,7 +104,7 @@ For example, archive a completed project.
 ## Task Management
 
 <details>
-<summary><code>create_task</code> — Create a task in Obsidian Tasks emoji format</summary>
+<summary><code>create_task</code> — Create a task in [Obsidian Tasks](PARA-Method#task-format) emoji format</summary>
 
 Appends the task to the specified note.
 
@@ -132,7 +132,7 @@ Searches `Resources/Knowledge/`. Use as a fallback if the preprocessor context i
 </details>
 
 <details>
-<summary><code>save_knowledge</code> — Create or update a knowledge entry</summary>
+<summary><code>save_knowledge</code> — Create or update a [knowledge entry](Knowledge-Base)</summary>
 
 Saves to `Resources/Knowledge/`. Use when you discover a new person, organization, term, or other reusable fact.
 
@@ -146,7 +146,7 @@ Saves to `Resources/Knowledge/`. Use when you discover a new person, organizatio
 </details>
 
 <details>
-<summary><code>add_triage_item</code> — Add an uncertain association to the triage queue</summary>
+<summary><code>add_triage_item</code> — Add an uncertain association to the [triage queue](Knowledge-Base#triage-system)</summary>
 
 Adds to `Inbox/Triage.md` for user review.
 
@@ -173,7 +173,7 @@ Adds to `Inbox/Triage.md` for user review.
 ## Scheduler
 
 <details>
-<summary><code>schedule_task</code> — Create a recurring or one-off scheduled task</summary>
+<summary><code>schedule_task</code> — Create a recurring or one-off [scheduled task](Scheduler)</summary>
 
 Runs a prompt on a recurring schedule or at a specific one-off time.
 
@@ -212,7 +212,7 @@ _No parameters. Requires the daemon to be running._
 ## Remote Execution
 
 <details>
-<summary><code>list_connectors</code> — List all connected remote devices/connectors</summary>
+<summary><code>list_connectors</code> — List all connected remote devices/[connectors](Connectors)</summary>
 
 Shows connected devices and their capabilities.
 
@@ -221,7 +221,7 @@ _No parameters. Requires the daemon to be running._
 </details>
 
 <details>
-<summary><code>remote_execute</code> — Execute a shell command on a remote connected machine</summary>
+<summary><code>remote_execute</code> — Execute a shell command on a remote [connected machine](Connectors)</summary>
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
