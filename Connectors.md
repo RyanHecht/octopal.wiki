@@ -60,6 +60,54 @@ The Discord connector registers additional tools with the session store:
 
 These tools are available in all sessions when the Discord connector is active.
 
+### Discord Voice
+
+Octopal can join Discord voice channels for real-time voice conversations. When an allowed user joins a voice channel, Octopal auto-joins, listens via speech-to-text, and responds via text-to-speech.
+
+#### Voice Setup
+
+1. Enable the **Server Members** intent in the Discord Developer Portal (required for `GuildVoiceStates`)
+2. Configure voice providers in [`config.toml`](Configuration):
+
+```toml
+[voice]
+sttProvider = "openai-whisper"
+ttsProvider = "openai-tts"
+
+[voice.openai]
+# Falls back to OPENAI_API_KEY env var if omitted
+# apiKey = ""
+ttsVoice = "alloy"
+```
+
+3. Restart the daemon — voice support activates automatically when both `sttProvider` and `ttsProvider` are set
+
+#### Voice Behavior
+
+- **Auto-join**: When an allowed user (from `discord.allowedUsers`) joins any voice channel, Octopal joins and starts listening
+- **Turn-taking**: Energy-based voice activity detection (VAD) detects when the user finishes speaking. Configurable via `vadSilenceMs` (default: 800ms) and `vadEnergyThreshold` (default: 0.01)
+- **No barge-in**: Octopal finishes speaking before listening again
+- **Single user**: One allowed user per voice channel session
+- **Session ID**: `voice-discord-{userId}`
+
+#### Voice Mode Agent
+
+During voice calls, the agent operates in a special conversational mode:
+- **Concise responses** — 1-3 sentences, spoken-friendly (no markdown, no bullet points)
+- **Limited inline tools** — only `search_vault`, `read_note`, `read_vault_structure`, `list_category`, and background task tools
+- **Background dispatch** — write operations and heavy tools (web search, remote execute) are dispatched via `spawn_background_task`
+- **Auto-transcript** — every voice call is logged and saved to the vault on disconnect
+
+#### Voice Pipeline Architecture
+
+```
+Discord Voice Channel → Opus decode → PCM mono 48kHz
+    → VAD (silence detection) → STT (Whisper) → Agent session → TTS (OpenAI)
+    → PCM mono → stereo → Discord playback
+```
+
+The voice pipeline (`@octopal/voice`) is platform-agnostic — Discord is the first implementation, but the STT/TTS provider interfaces and VAD can be reused for WebRTC, Twilio, or other voice platforms.
+
 ## Remote Connector
 
 The remote connector (`@octopal/connector`) lets you connect external machines to the daemon. It includes a CLI binary (`octopal-connector`) and a built-in shell handler.

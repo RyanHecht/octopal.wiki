@@ -1,6 +1,6 @@
 # Agent Tools
 
-Octopal's AI agent has 18 tools available, defined in `packages/core/src/tools.ts` using the Copilot SDK's `defineTool()`.
+Octopal's AI agent has 20 tools available, defined in `packages/core/src/tools.ts` using the Copilot SDK's `defineTool()`.
 
 ## Vault Operations
 
@@ -232,3 +232,52 @@ _No parameters. Requires the daemon to be running._
 The target connector must have the `shell` capability.
 
 </details>
+
+## Background Tasks
+
+<details>
+<summary><code>spawn_background_task</code> — Run a prompt as a background agent task</summary>
+
+Spawns a new agent session that runs independently. Results are delivered asynchronously to the requesting session. Used heavily in [voice mode](Connectors#voice-mode-agent) to offload heavy operations.
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `task` | string | ✅ | Prompt for the background agent |
+| `label` | string | — | Short label for status display |
+
+</details>
+
+<details>
+<summary><code>list_background_tasks</code> — List active and recent background tasks</summary>
+
+Shows running, completed, and failed background tasks.
+
+_No parameters._
+
+</details>
+
+<details>
+<summary><code>kill_background_task</code> — Cancel a running background task</summary>
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `taskId` | string | ✅ | ID of the task to cancel |
+
+</details>
+
+## Voice Mode
+
+When the agent is in a [voice call](Connectors#discord-voice), only a subset of tools are available inline:
+
+| Tool | Available in voice mode |
+|------|:---------------------:|
+| `search_vault` | ✅ |
+| `read_note` | ✅ |
+| `read_vault_structure` | ✅ |
+| `list_category` | ✅ |
+| `spawn_background_task` | ✅ |
+| `list_background_tasks` | ✅ |
+| `kill_background_task` | ✅ |
+| All other tools | ❌ (use `spawn_background_task`) |
+
+The agent is instructed to keep responses short and conversational, and to dispatch write operations and heavy tools via background tasks.

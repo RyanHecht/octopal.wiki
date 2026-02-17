@@ -11,7 +11,8 @@ octopal/
 │   ├── cli/                  # @octopal/cli — command-line entry point
 │   ├── server/               # @octopal/server — Fastify daemon (HTTP + WS)
 │   ├── connector/            # @octopal/connector — remote connector runtime
-│   └── connector-discord/    # @octopal/connector-discord — Discord bot
+│   ├── connector-discord/    # @octopal/connector-discord — Discord bot
+│   └── voice/                # @octopal/voice — voice call pipeline (STT/TTS/VAD)
 ├── skills/                   # Bundled skills (para, github, octopal)
 ├── extensions/
 │   └── octopal-vscode/       # VS Code extension for Agent HQ chat
@@ -32,7 +33,7 @@ The shared library containing all domain logic. Every other package depends on i
 | `tools.ts` | `buildVaultTools()` | Defines all [agent tools](Agent-Tools) via SDK's `defineTool()` |
 | `hooks.ts` | `buildSessionHooks()` | SDK lifecycle hooks for [knowledge](Knowledge-Base) retrieval and ingestion |
 | `qmd.ts` | `QmdSearch` | Wraps [QMD](https://github.com/tobi/qmd) CLI for BM25/vector/hybrid search |
-| `prompts.ts` | `SYSTEM_PROMPT` | Core agent identity prompt |
+| `prompts.ts` | `SYSTEM_PROMPT`, `VOICE_PROMPT_ADDENDUM` | Core agent identity prompt, voice mode instructions |
 | `config.ts` | `loadConfig()` | [TOML config](Configuration) loading with env var overrides |
 | `auth.ts` | `hashPassword()`, `mintToken()` | scrypt password hashing, HS256 JWT |
 | `preprocessor.ts` | `runPreprocessor()` | 2-phase input analysis (deterministic + semantic) |
@@ -75,6 +76,20 @@ Runtime for remote connectors (devices that connect to the daemon over WebSocket
 ### @octopal/connector-discord
 
 In-process Discord bot connector. Uses `SessionStore` directly (not WebSocket).
+
+### @octopal/voice
+
+Platform-agnostic voice call pipeline. Provides pluggable STT/TTS provider interfaces, voice activity detection (VAD), and the `VoicePipeline` state machine that orchestrates audio-in → transcription → agent → speech synthesis → audio-out.
+
+| Module | Class/Function | Purpose |
+|--------|---------------|---------|
+| `types.ts` | Interfaces | `STTProvider`, `TTSProvider`, `AudioFormat`, `VADOptions`, `VoicePipelineState` |
+| `pipeline.ts` | `VoicePipeline` | State machine (idle → listening → processing → speaking) with concurrency guard |
+| `vad.ts` | `VADDetector` | Energy-based voice activity detection for turn-taking |
+| `transcript.ts` | `TranscriptAccumulator` | Timestamped conversation log, formats to markdown for vault |
+| `provider-registry.ts` | `ProviderRegistry` | Config-driven STT/TTS provider lookup |
+| `providers/openai-stt.ts` | `OpenAISTTProvider` | OpenAI Whisper STT (PCM → WAV → API) |
+| `providers/openai-tts.ts` | `OpenAITTSProvider` | OpenAI TTS (text → PCM with resampling) |
 
 ## Data Flow
 
@@ -183,3 +198,5 @@ The build uses TypeScript project references:
 | `fastify` | HTTP server (daemon) |
 | `@fastify/websocket` | WebSocket support |
 | `discord.js` | Discord bot client |
+| `@discordjs/voice` | Discord voice channel connections |
+| `openai` | STT (Whisper) and TTS providers |

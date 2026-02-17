@@ -76,6 +76,26 @@ See [Connectors](Connectors) for Discord setup instructions.
 | `allowedUsers` | string[] | Discord user IDs allowed to message the bot |
 | `channels` | string[] | Channel IDs where the bot creates threads on new messages |
 
+### `[voice]`
+
+See [Connectors § Discord Voice](Connectors#discord-voice) for setup instructions.
+
+| Key | Type | Default | Description |
+|-----|------|---------|-------------|
+| `sttProvider` | string | `"openai-whisper"` | STT provider name (must be registered in the provider registry) |
+| `ttsProvider` | string | `"openai-tts"` | TTS provider name |
+| `vadSilenceMs` | number | `800` | Silence duration (ms) before considering speech ended |
+| `vadEnergyThreshold` | number | `0.01` | RMS energy threshold (0–1) to detect speech |
+
+### `[voice.openai]`
+
+| Key | Type | Default | Description |
+|-----|------|---------|-------------|
+| `apiKey` | string | `$OPENAI_API_KEY` | OpenAI API key for STT/TTS |
+| `sttModel` | string | `"whisper-1"` | Whisper model name |
+| `ttsModel` | string | `"tts-1"` | TTS model name |
+| `ttsVoice` | string | `"alloy"` | TTS voice (alloy, ash, coral, echo, fable, onyx, nova, sage, shimmer) |
+
 ## Environment Variables
 
 Environment variables override config file values:
