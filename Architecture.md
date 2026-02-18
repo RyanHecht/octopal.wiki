@@ -38,6 +38,7 @@ The shared library containing all domain logic. Every other package depends on i
 | `auth.ts` | `hashPassword()`, `mintToken()` | scrypt password hashing, HS256 JWT |
 | `preprocessor.ts` | `runPreprocessor()` | 2-phase input analysis (deterministic + semantic) |
 | `knowledge.ts` | `buildAliasLookup()` | Scans `Resources/Knowledge/` for deterministic matching (cached with 30s TTL) |
+| `diary.ts` | `writeDiaryEntry()` | Session-end diary summaries and agent observations via Haiku |
 | `scheduler.ts` | `Scheduler` | Loads TOML [schedules](Scheduler), cron ticking, task execution |
 | `schedule-types.ts` | `toCron()` | Cron parser (5-field, no external deps) |
 | `session-logger.ts` | `SessionLogger` | Session transcripts with 🧠 knowledge audit tagging |
@@ -153,6 +154,20 @@ Agent processes results:
 ```
 
 ## Key Design Decisions
+
+### Personalization System
+
+Three files in `Meta/` form the agent's evolving understanding of its user, all injected into the system prompt at session start:
+
+| File | Author | Purpose | Cap |
+|------|--------|---------|-----|
+| `Meta/identity.md` | User | Explicit profile: name, work context, cognitive style, communication preferences | — |
+| `Meta/feedback.md` | Agent (via `save_feedback` tool) | Behavioral corrections: "don't do X", "next time please Y" | ~2KB |
+| `Meta/observations.md` | Agent (via session-end reflection) | Meta-analysis of user patterns, communication style | ~2KB |
+
+### Agent Diary
+
+The agent writes a structured diary entry at the end of each session to `Meta/diary/YYYY-MM.md`. Entries summarize actions, outcomes, things learned, and open threads. Recent diary entries (~4KB cap, newest first) are injected at session start for cross-session continuity. Generated via Haiku at `onSessionEnd`.
 
 ### Single Agent Instance
 

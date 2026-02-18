@@ -131,8 +131,9 @@ See [Agent Tools](Agent-Tools) for full parameter details.
 |------|---------|
 | `search_vault` | Search the vault (supports scopes: all, knowledge, notes, sessions, deep) |
 | `analyze_input` | Manually run the preprocessor on raw text (automatic for prompts) |
-| `save_knowledge` | Create or update a knowledge entry |
+| `save_knowledge` | Create or update a knowledge entry (with automatic duplicate detection) |
 | `add_triage_item` | Queue an uncertain association for review |
+| `save_feedback` | Save behavioral corrections and preferences to `Meta/feedback.md` |
 
 ## Best Practices
 

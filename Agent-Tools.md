@@ -161,6 +161,21 @@ Adds to `Inbox/Triage.md` for user review.
 
 </details>
 
+## Personalization
+
+<details>
+<summary><code>save_feedback</code> — Save behavioral feedback to <code>Meta/feedback.md</code></summary>
+
+Records user corrections and preferences so the agent remembers them across sessions. The agent detects correction language ("I wish you would...", "next time please...", "don't do X") and saves it automatically.
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `feedback` | string | ✅ | The user's feedback, quoted or paraphrased concisely |
+
+Feedback is organized by date and injected into the system prompt at session start.
+
+</details>
+
 ## Version Control
 
 <details>

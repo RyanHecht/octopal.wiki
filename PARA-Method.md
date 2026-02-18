@@ -14,7 +14,10 @@ vault/
 ├── Templates/      # Note templates for Obsidian
 └── Meta/           # Octopal [configuration](Configuration) and metadata
     ├── conventions.md
-    ├── identity.md
+    ├── identity.md   # User profile (cognitive style, preferences)
+    ├── feedback.md   # Behavioral corrections from user
+    ├── observations.md # Agent's observations about user patterns
+    ├── diary/        # Session diary entries (YYYY-MM.md)
     ├── schedules/
     └── skills/
 ```
