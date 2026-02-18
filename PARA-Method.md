@@ -68,6 +68,16 @@ Completed or inactive items from any of the above categories. Use the [`move_ite
 
 Raw notes that haven't been filed yet. The agent will file them during ingestion, but uncertain items may land here.
 
+The Inbox also captures **casual ideas** — when you mention a vague idea or intention that isn't yet a concrete project, the agent creates an Inbox note so nothing is lost. When an idea gains clarity in future interactions, the agent may suggest promoting it to a Project.
+
+## Proactive Organization
+
+The agent proactively organizes content:
+
+- **Project creation**: When you describe a concrete effort with a clear outcome and multiple steps, the agent creates a project directory with an `index.md` without asking for permission.
+- **Knowledge capture**: When new people, organizations, systems, or terms are mentioned, the agent creates [knowledge entries](Knowledge-Base) immediately. Duplicate detection prevents creating entries for things already in the vault.
+- **Idea capture**: Casual ideas and vague intentions go to the Inbox as notes, so nothing is lost.
+
 ## Ingestion Workflow
 
 When you send text to [`octopal ingest`](CLI-Reference), the agent follows this pipeline:

@@ -63,32 +63,45 @@ See [[Memory System]] for the full ingestion/retrieval pipeline details.
 
 ## Preprocessor
 
-The `analyze_input` tool runs a two-phase preprocessor before the agent processes raw input:
+The preprocessor runs automatically on every user prompt (via the `onUserPromptSubmitted` hook) and can be invoked manually via the `analyze_input` tool.
 
 ### Phase 1: Deterministic Matching
 
-- Scans the knowledge index (built from all entries in `Resources/Knowledge/`)
-- Matches input text against entity titles and aliases
+- Uses a cached **alias lookup** built from all entries in `Resources/Knowledge/` (cached with 30s TTL, invalidated on writes)
+- Applies **normalization** before matching — strips periods, collapses whitespace, lowercases — so "Dr. Chen" matches "Dr Chen" and "U.S.A." matches "USA"
 - Returns exact matches with full entry content
 
 ### Phase 2: Semantic Analysis
 
-- Uses a lightweight AI model (Claude Haiku) to analyze the input
-- Identifies new entities not in the knowledge base
-- Flags uncertain associations (e.g., "my shrink" might be Dr. Chen)
-- Suggests category hints for new entities
+- Uses Claude Haiku to analyze the input against the full **entry roster** (title + aliases + category for every knowledge entry)
+- Identifies semantic matches (e.g., "my shrink" → Dr. Chen) with HIGH/LOW confidence
+- Detects new entities worth tracking: people, organizations, systems/tools, domain-specific terms
+- Includes **user context** — active project and area names are injected so Haiku can judge relevance
+- Results are post-filtered through an **entity stoplist** to remove false positives (generic concepts like "email", "meeting"; well-known platforms used generically like "Google", "Slack")
+
+### QMD Integration
+
+After the preprocessor runs, [QMD](https://github.com/tobi/qmd) provides broader vault context:
+- Knowledge entries found via QMD are loaded with **full content** (not just snippets) and merged into "Relevant Knowledge Context"
+- Non-knowledge vault notes remain as snippet-based "Related Vault Notes"
+- Results are deduplicated against preprocessor matches
+
+### Entity Name List
+
+At session creation, a compact list of all knowledge entry names and aliases is injected into the system prompt. This gives the model immediate awareness of what exists in the knowledge base, preventing duplicate creation at the source.
 
 ### Preprocessor Output
 
-The preprocessor returns three sections:
+The preprocessor returns four sections:
 
-1. **Relevant Knowledge Context** — Matched entries with full content
-2. **Uncertain Associations** — Possible matches needing verification
-3. **New Entities to Save** — Newly discovered people/terms/organizations
+1. **Relevant Knowledge Context** — Matched entries with full content (from deterministic + semantic + QMD)
+2. **Knowledge Gaps Detected** — New entities mentioned but not in the KB
+3. **Uncertain Associations** — Possible matches needing verification
+4. **Auto-Applied Aliases** — High-confidence aliases added to entry frontmatter
 
 ### Auto-Applied Aliases
 
-When the semantic phase identifies high-confidence aliases (e.g., "my shrink" for Dr. Chen), the preprocessor automatically adds them to the knowledge entry's `aliases` field. This improves future recognition without manual intervention.
+When the semantic phase identifies high-confidence aliases (e.g., "my shrink" for Dr. Chen), the preprocessor automatically adds them to the knowledge entry's `aliases` field using a shared helper that handles YAML quoting correctly. Duplicate aliases are detected and skipped.
 
 ## Triage System
 

@@ -136,6 +136,8 @@ Searches `Resources/Knowledge/`. Use as a fallback if the preprocessor context i
 
 Saves to `Resources/Knowledge/`. Use when you discover a new person, organization, term, or other reusable fact.
 
+**Automatic duplicate detection:** Before writing, the tool checks the alias lookup for an existing entry matching the name. If a match exists, it returns the existing content so the model can update it instead.
+
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
 | `category` | enum | ✅ | `People`, `Terms`, or `Organizations` |

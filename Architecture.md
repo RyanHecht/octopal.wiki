@@ -37,7 +37,7 @@ The shared library containing all domain logic. Every other package depends on i
 | `config.ts` | `loadConfig()` | [TOML config](Configuration) loading with env var overrides |
 | `auth.ts` | `hashPassword()`, `mintToken()` | scrypt password hashing, HS256 JWT |
 | `preprocessor.ts` | `runPreprocessor()` | 2-phase input analysis (deterministic + semantic) |
-| `knowledge.ts` | `buildKnowledgeIndex()` | Scans `Resources/Knowledge/` for deterministic matching |
+| `knowledge.ts` | `buildAliasLookup()` | Scans `Resources/Knowledge/` for deterministic matching (cached with 30s TTL) |
 | `scheduler.ts` | `Scheduler` | Loads TOML [schedules](Scheduler), cron ticking, task execution |
 | `schedule-types.ts` | `toCron()` | Cron parser (5-field, no external deps) |
 | `session-logger.ts` | `SessionLogger` | Session transcripts with 🧠 knowledge audit tagging |
@@ -139,13 +139,15 @@ See [Docker Deployment](Docker-Deployment) for setup instructions.
 Raw input
     ↓
 analyze_input (preprocessor)
-    ├── Deterministic: scan knowledge index for alias matches
-    └── Semantic: Haiku model identifies entities and uncertain associations
+    ├── Deterministic: cached alias lookup with normalization
+    ├── Semantic: Haiku model with entry roster + project/area context
+    ├── Stoplist filter on new entities
+    └── QMD search: full content for knowledge matches, snippets for notes
     ↓
 Agent processes results:
     ├── Create/update notes in PARA location
     ├── Extract tasks (Obsidian Tasks format)
-    ├── Save new knowledge entries
+    ├── Save new knowledge entries (with duplicate detection)
     ├── Queue uncertain associations for triage
     └── Commit and push
 ```
